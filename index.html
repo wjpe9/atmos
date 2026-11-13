@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fb">
+  <meta name="description" content="Atmos: consulta el clima actual y el pronóstico por horas y días de ciudades de todo el mundo.">
+  <title>Atmos — El clima, sin complicaciones</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="11" fill="currentColor" opacity=".18"/><circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="2.7"/><path d="M32 5v9m0 36v9M5 32h9m36 0h9M13 13l6.5 6.5m25 25L51 51m0-38-6.5 6.5m-25 25L13 51" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 64 64"><path d="M45 48C25 50 15 35 20 16c-13 7-18 23-10 35 9 14 28 16 39 3 2-2 3-4 4-7-2 1-5 1-8 1Z" fill="currentColor" opacity=".18"/><path d="M46 49c-20 1-30-14-25-34-13 8-18 24-9 37 10 14 30 13 40-1" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 64 64"><path d="M17 46h29c9 0 15-6 15-14s-7-14-15-14c-2-8-9-13-17-13-10 0-18 8-18 17C5 24 2 30 2 35c0 6 5 11 15 11Z" transform="translate(3 5) scale(.87)" fill="currentColor" opacity=".13"/><path d="M17 48h29c8 0 13-6 13-13s-6-13-13-13h-2C42 13 35 9 27 11c-8 2-13 8-13 17C7 28 4 33 4 38s5 10 13 10Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-partly" viewBox="0 0 64 64"><circle cx="22" cy="22" r="10" fill="currentColor" opacity=".15"/><circle cx="22" cy="22" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 3v7M3 22h7M8 8l5 5m18-5-5 5m-11 19-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 50h26c8 0 13-5 13-12s-6-12-13-12h-2c-2-8-8-12-15-12-9 0-15 7-15 15-6 0-10 5-10 10 0 6 5 11 16 11Z" fill="var(--icon-fill, #eaf0f5)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 64 64"><path d="M16 40h31c8 0 13-5 13-12s-6-12-13-12h-3C42 8 36 5 29 7c-8 2-13 8-13 16C8 23 4 28 4 33c0 4 4 7 12 7Z" fill="currentColor" opacity=".12"/><path d="M16 40h31c8 0 13-5 13-12s-6-12-13-12h-3C42 8 36 5 29 7c-8 2-13 8-13 16C8 23 4 28 4 33c0 4 4 7 12 7Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="m19 47-3 8m18-8-3 8m18-8-3 8" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 64 64"><path d="M16 39h31c8 0 13-5 13-12s-6-12-13-12h-3C42 7 36 5 29 7c-8 2-13 8-13 16C8 23 4 28 4 33c0 4 4 6 12 6Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="m33 41-10 12h8l-3 9 14-15h-9l3-6" fill="currentColor"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 64 64"><path d="M16 39h31c8 0 13-5 13-12s-6-12-13-12h-3C42 7 36 5 29 7c-8 2-13 8-13 16C8 23 4 28 4 33c0 4 4 6 12 6Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 49v10m-5-5h10m16-5v10m-5-5h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 64 64"><path d="M17 36h30c8 0 13-5 13-11s-6-11-13-11h-3C42 6 36 4 29 6c-8 2-13 8-13 16C8 22 4 27 4 31c0 3 4 5 13 5Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 45h46M16 53h33M23 61h20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 3 6.3 7 .9-5.1 5 .9 7-5.8-3.3-5.8 3.3.9-7-5.1-5 7-.9 3-6.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 8V3l-4 3A9 9 0 1 0 21 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2S5 11 5 16a7 7 0 1 0 14 0c0-5-7-14-7-14Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h13a3 3 0 1 0-3-3M3 12h18M3 16h11a3 3 0 1 1-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-therm" viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 3v4m10-4v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Atmos, ir al inicio">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4.2 4.2l2.8 2.8m10 10 2.8 2.8m0-15.6L17 7M7 17l-2.8 2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span>atmos<span class="brand-dot">.</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="live-label"><span class="live-dot" aria-hidden="true"></span> Pronósticos de Open-Meteo</span>
+        <div class="unit-switch" role="group" aria-label="Unidad de temperatura">
+          <button type="button" id="unitC" class="unit-btn is-active" aria-pressed="true">°C</button>
+          <button type="button" id="unitF" class="unit-btn" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="main-content">
+    <section class="intro-section" aria-labelledby="introTitle">
+      <div class="intro-title">
+        <p class="eyebrow">EL CLIMA, A TU MANERA</p>
+        <h1 id="introTitle">Consulta el tiempo<br><span>en cualquier lugar.</span></h1>
+        <p class="intro-copy">El pronóstico que necesitas, de forma clara y sencilla.</p>
+      </div>
+      <div class="search-stack">
+        <form id="searchForm" class="search-form" role="search" autocomplete="off">
+          <svg class="search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <label class="sr-only" for="cityInput">Buscar una ciudad</label>
+          <input id="cityInput" name="city" type="search" role="combobox" placeholder="Buscar ciudad o país" enterkeyhint="search" spellcheck="false" aria-controls="searchResults" aria-expanded="false" aria-autocomplete="list" maxlength="100">
+          <button id="searchButton" type="submit">Buscar <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        </form>
+        <div id="searchResults" class="search-results" role="listbox" aria-label="Resultados de ciudades" hidden></div>
+        <div class="search-tools">
+          <button id="locationBtn" class="text-action" type="button"><svg aria-hidden="true"><use href="#i-pin"></use></svg> Usar mi ubicación</button>
+          <span class="search-hint">Busca ciudades de todo el mundo</span>
+        </div>
+        <div id="favoritesSection" class="favorites-section" hidden>
+          <span class="favorites-label">Guardadas</span>
+          <div id="favoritesList" class="favorites-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section id="weatherView" class="weather-view" aria-label="Pronóstico del tiempo" aria-busy="true">
+      <article class="current-card" aria-labelledby="cityTitle">
+        <div class="current-top">
+          <div class="place-detail">
+            <p class="section-overline"><span class="small-dot" aria-hidden="true"></span> TIEMPO ACTUAL</p>
+            <div class="city-heading-row">
+              <h2 id="cityTitle" class="city-title">Cusco</h2>
+              <button id="favoriteButton" class="favorite-btn" type="button" aria-label="Guardar ciudad en favoritos" title="Añadir a favoritos"><svg aria-hidden="true"><use href="#i-star"></use></svg></button>
+            </div>
+            <p id="citySubtitle" class="city-subtitle">Perú</p>
+          </div>
+          <div class="current-date"><span id="localDate">—</span><span id="localTime">—</span></div>
+        </div>
+        <div class="current-main">
+          <div class="temperature-column">
+            <div class="big-temperature"><span id="currentTemp">—</span><span id="currentUnit">°C</span></div>
+            <p id="currentCondition" class="weather-condition">Consultando pronóstico…</p>
+            <p id="currentRange" class="temperature-range">Máx. — · Mín. —</p>
+          </div>
+          <div class="hero-weather-icon" aria-hidden="true"><svg id="mainWeatherIcon"><use href="#i-partly"></use></svg></div>
+        </div>
+        <div class="current-bottom">
+          <span id="updatedAt">Datos meteorológicos en tiempo local</span>
+          <button id="refreshBtn" type="button" class="refresh-button"><svg aria-hidden="true"><use href="#i-reload"></use></svg> Actualizar</button>
+        </div>
+      </article>
+
+      <section class="metrics" aria-label="Condiciones actuales">
+        <article class="metric-card"><div class="metric-label"><svg aria-hidden="true"><use href="#i-therm"></use></svg><span>Sensación térmica</span></div><p class="metric-value" id="feelsLike">—</p><p class="metric-foot">Temperatura percibida</p></article>
+        <article class="metric-card"><div class="metric-label"><svg aria-hidden="true"><use href="#i-drop"></use></svg><span>Humedad</span></div><p class="metric-value" id="humidity">—</p><p class="metric-foot">Humedad relativa</p></article>
+        <article class="metric-card"><div class="metric-label"><svg aria-hidden="true"><use href="#i-wind"></use></svg><span>Viento</span></div><p class="metric-value" id="windSpeed">—</p><p class="metric-foot">Velocidad actual</p></article>
+        <article class="metric-card"><div class="metric-label"><svg aria-hidden="true"><use href="#i-drop"></use></svg><span>Precipitación</span></div><p class="metric-value" id="precipitation">—</p><p class="metric-foot">Probabilidad de esta hora</p></article>
+      </section>
+
+      <section class="forecast-section" aria-labelledby="hourlyTitle">
+        <div class="section-heading"><div><p class="eyebrow">PRÓXIMAMENTE</p><h2 id="hourlyTitle">Próximas 24 horas</h2></div><p class="section-help">Desliza para ver más <span aria-hidden="true">→</span></p></div>
+        <div id="hourlyList" class="hourly-list" aria-label="Pronóstico por hora" tabindex="0"></div>
+      </section>
+
+      <section class="forecast-section days-section" aria-labelledby="dailyTitle">
+        <div class="section-heading"><div><p class="eyebrow">PLANIFICA TU SEMANA</p><h2 id="dailyTitle">Próximos 5 días</h2></div><p class="section-help">Temperaturas máximas y mínimas</p></div>
+        <div id="dailyList" class="daily-list"></div>
+      </section>
+    </section>
+
+    <section id="errorScreen" class="error-screen" hidden aria-labelledby="errorTitle"><svg aria-hidden="true"><use href="#i-cloud"></use></svg><h2 id="errorTitle">No pudimos obtener el pronóstico</h2><p id="errorDescription">Comprueba tu conexión e inténtalo de nuevo.</p><button type="button" id="retryBtn" class="primary-button">Volver a intentar <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span id="footerYear"></span> Atmos <span class="footer-separator">·</span> Un proyecto de desarrollo Front-End</span><span>Datos meteorológicos: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></div></footer>
+</body>
+</html>
