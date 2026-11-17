@@ -206,6 +206,8 @@ function renderNow(data, place) {
   els.feels.textContent = temp(cur.apparent_temperature);
   els.humidity.textContent = cur.relative_humidity_2m == null ? '—' : `${numberText(cur.relative_humidity_2m)}%`;
   els.wind.textContent = cur.wind_speed_10m == null ? '—' : `${numberText(cur.wind_speed_10m)} km/h`;
+  // Aplicar tema visual dinámico según el clima actual
+  document.body.dataset.weather = info.icon;
 
   const hourIndex = data.hourly.time.findIndex((time) => time.slice(0, 13) >= cur.time.slice(0, 13));
   const p = hourIndex >= 0 ? data.hourly.precipitation_probability[hourIndex] : null;
