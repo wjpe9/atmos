@@ -1,4 +1,4 @@
-# Atmos — Aplicación del clima
+# Atmos - Aplicación del clima
 
 Aplicación web responsiva para consultar el tiempo de ciudades de todo el mundo. Proyecto personal de portafolio Front-End desarrollado con **HTML5, CSS3 y JavaScript (ES6+)**, sin frameworks ni dependencias.
 
